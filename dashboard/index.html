@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by implied launch value</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Snapshot summary"></section>
+
+<details class="method" id="method">
+  <summary>How the implied value is derived</summary>
+  <div class="method-body" id="method-body"></div>
+</details>
+
+<nav class="tabs" aria-label="Views">
+  <button class="tab active" data-view="board" type="button">Launch radar</button>
+  <button class="tab" data-view="live" type="button">Token already live</button>
+  <button class="tab" data-view="excluded" type="button">Excluded products</button>
+</nav>
+
+<section class="controls" id="controls">
+  <label class="ctl grow">Search
+    <input id="q" type="search" placeholder="Name or slug…" autocomplete="off">
+  </label>
+  <label class="ctl">Category
+    <select id="f-cat"><option value="">All categories</option></select>
+  </label>
+  <label class="ctl">Chain
+    <select id="f-chain"><option value="">All chains</option></select>
+  </label>
+  <label class="ctl">Min TVL
+    <select id="f-tvl">
+      <option value="0">Any</option>
+      <option value="10000000">$10M+</option>
+      <option value="50000000">$50M+</option>
+      <option value="200000000">$200M+</option>
+      <option value="1000000000">$1B+</option>
+    </select>
+  </label>
+  <label class="ctl check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <div class="table-wrap" id="view-board">
+    <table class="board" id="board-table">
+      <thead><tr id="board-head"></tr></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p class="empty" id="board-empty" hidden>No protocols match these filters.</p>
+  </div>
+
+  <div class="table-wrap" id="view-live" hidden>
+    <p class="view-note">These protocols already record a token ticker on DefiLlama, so they are not launch candidates. Their market-cap-to-TVL ratios are the reference set the radar's multiples come from.</p>
+    <table class="board">
+      <thead><tr><th>Protocol</th><th>Ticker</th><th>Category</th><th class="num">Market cap</th><th class="num">TVL</th><th class="num">Mcap / TVL</th></tr></thead>
+      <tbody id="live-body"></tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap" id="view-excluded" hidden>
+    <p class="view-note">No ticker recorded, but each is a wrapped, staked, bridged or exchange product of a token that already trades, or a versioned deployment — not a token that does not exist yet.</p>
+    <div class="chips" id="excluded-counts"></div>
+    <table class="board">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th>Why excluded</th></tr></thead>
+      <tbody id="excluded-body"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <button class="drawer-close" id="drawer-close" type="button" aria-label="Close detail">×</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<footer>
+  <p id="foot-source"></p>
+  <p>Implied value is this board's model claim from the snapshot's own figures — not a prediction that a token will launch, and not financial advice. “Records no token” means the DefiLlama record carries no ticker; it is not proof a token does not exist.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
